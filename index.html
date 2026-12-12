@@ -516,11 +516,11 @@
         <span>Include transaction note (<code>tn=Loan No &lt;loan&gt;</code>) in UPI link</span>
       </label>
 
-      <div class="upi-preview-box">
+      <div id="upiPreviewBox" class="upi-preview-box" style="display: none;">
         <div class="upi-row">
           <div>
             <div class="upi-label">Generated UPI ID (pa)</div>
-            <div id="upiIdDisplay" class="mono-value">1karpagam&lt;loan_number&gt;@hdfcbank</div>
+            <div id="upiIdDisplay" class="mono-value"></div>
           </div>
           <button type="button" id="copyUpiBtn" class="btn btn-secondary btn-sm" disabled>
             Copy UPI ID
@@ -1116,6 +1116,7 @@
       const phoneInput = document.getElementById("phoneInput");
       const includeNoteCheckbox = document.getElementById("includeNoteCheckbox");
 
+      const upiPreviewBox = document.getElementById("upiPreviewBox");
       const upiIdDisplay = document.getElementById("upiIdDisplay");
       const copyUpiBtn = document.getElementById("copyUpiBtn");
 
@@ -1411,7 +1412,8 @@
           currentState = null;
           loanInput.classList.remove("invalid");
           loanError.classList.remove("visible");
-          upiIdDisplay.textContent = "1karpagam<loan_number>@hdfcbank";
+          upiPreviewBox.style.display = "none";
+          upiIdDisplay.textContent = "";
           emptyState.style.display = "block";
           canvasFrame.style.display = "none";
           setActionButtonsEnabled(false);
@@ -1422,7 +1424,8 @@
           currentState = null;
           loanInput.classList.add("invalid");
           loanError.classList.add("visible");
-          upiIdDisplay.textContent = "Invalid Loan Number";
+          upiPreviewBox.style.display = "none";
+          upiIdDisplay.textContent = "";
           emptyState.style.display = "block";
           canvasFrame.style.display = "none";
           setActionButtonsEnabled(false);
@@ -1436,6 +1439,7 @@
         currentState = payload;
 
         upiIdDisplay.textContent = payload.upiId;
+        upiPreviewBox.style.display = "block";
 
         renderPaymentCard(payload);
         emptyState.style.display = "none";
